@@ -62,12 +62,12 @@ app.use((req, res, next) => {
   next();
 });
 // Après toutes tes routes API
-app.use(express.static(path.join(__dirname, "client/dist")));
+app.use(express.static(path.join(__dirname, "../client/dist")));
 
-// Fallback: toutes les routes sauf /api*
 app.get(/^\/(?!api).*/, (req, res) => {
-  res.sendFile(path.join(__dirname, "client/dist", "index.html"));
+  res.sendFile(path.join(__dirname, "../client/dist", "index.html"));
 });
+
 
 
 app.use("/assets", express.static(path.join(process.cwd(), "public/assets")));
