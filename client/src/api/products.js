@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8080/api/products', // ✅ Change if your backend runs on a different port or subdomain
+  baseURL: `${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api/products`, // ✅ Change if your backend runs on a different port or subdomain
   withCredentials: true, // 🧠 Sends/receives cookies like preAuthToken and token
 });
 
@@ -41,6 +41,6 @@ export const createProduct = async (productData) => {
 
 
 export const updateProduct = (id, data) => {
-  return axios.put(`http://localhost:8080/api/products/${id}`, data);
+  return axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api/products/${id}`, data);
 };
 export default api;

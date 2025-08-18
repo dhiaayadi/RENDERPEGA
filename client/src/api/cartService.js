@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:8080/api/panier";
+const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api/panier`, // Assurez-vous que l'URL de l'API est correcte
 
 export const addToCart = async (produitId, quantite = 1) => {
   const token = localStorage.getItem("token");
