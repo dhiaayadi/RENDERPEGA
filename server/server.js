@@ -61,11 +61,14 @@ app.use((req, res, next) => {
   }
   next();
 });
+// Après toutes tes routes API
 app.use(express.static(path.join(__dirname, "client/dist")));
 
-app.get("*", (req, res) => {
+// Fallback: toutes les routes sauf /api*
+app.get(/^\/(?!api).*/, (req, res) => {
   res.sendFile(path.join(__dirname, "client/dist", "index.html"));
 });
+
 
 app.use("/assets", express.static(path.join(process.cwd(), "public/assets")));
 // In server.js, add this line with other middleware
