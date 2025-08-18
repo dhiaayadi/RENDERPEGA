@@ -16,6 +16,7 @@ import crypto from 'crypto';
 import demoRoutes from "./routes/demoRoutes.js";
 import contactRoutes from './routes/contactRoutes.js'; // Nouvelle route ajoutée
 import path from "path";
+import { fileURLToPath } from "url";
 import devisRouter from './routes/devisRoutes.js';
 import invoiceRouter from './routes/InvoiceRoute.js';
 import clientStatsRouter from './routes/clientStats.routes.js';
@@ -26,6 +27,8 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 8080;
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 //const __dirname = path.resolve();
 
 // Connexion à la base de données
@@ -58,10 +61,11 @@ app.use((req, res, next) => {
   }
   next();
 });
-/*app.use(express.static(path.join(__dirname, "client/dist")));
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname(), "client/dist", "index.html"));
-});*/
+app.use(express.static(path.join(__dirname, "client/dist")));
+
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "client/dist", "index.html"));
+});
 
 app.use("/assets", express.static(path.join(process.cwd(), "public/assets")));
 // In server.js, add this line with other middleware
